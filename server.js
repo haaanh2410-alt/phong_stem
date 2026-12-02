@@ -1154,7 +1154,8 @@ function serveStatic(req, res, pathname, method) {
   if (method !== "GET" && method !== "HEAD") {
     return sendJson(res, 404, { success: false, message: "Không tìm thấy" });
   }
-  const distDir = path.resolve(__dirname, "../dist");
+  
+  const distDir = path.join(__dirname, "dist");
 
   let decoded;
   try { decoded = decodeURIComponent(pathname); } catch { decoded = "/"; }
